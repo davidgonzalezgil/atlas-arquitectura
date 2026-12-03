@@ -1,75 +1,29 @@
-# React + TypeScript + Vite
+# 🏛️ Atlas de Historia de la Arquitectura
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web interactiva desarrollada con **React** y **TypeScript** que propone un recorrido cronológico por los principales estilos arquitectónicos de la historia del arte, desde el megalitismo hasta el deconstructivismo contemporáneo.
 
-Currently, two official plugins are available:
+## ✨ Características
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **Recorrido cronológico completo:** 15 estilos arquitectónicos fundamentales ilustrados con su obra más representativa y ubicación.
+* **Filtrado por épocas históricas:** Navegación rápida entre *Antigüedad*, *Edad Media*, *Edad Moderna*, *Siglo XIX* y *Siglo XX - XXI*.
+* **Tarjetas interactivas:** Cada obra incluye un panel desplegable con su contexto histórico y un listado de sus características técnicas y estéticas principales.
+* **Diseño responsivo:** Cuadrícula adaptable a cualquier tamaño de pantalla mediante CSS Grid.
 
-## React Compiler
+## 🛠️ Tecnologías utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **React** (Hooks: `useState` para gestión de filtros y estados de despliegue independientes).
+* **TypeScript** (Tipado estricto mediante interfaces y union types para el modelo de datos).
+* **Vite** (Entorno de desarrollo y empaquetado rápido).
+* **CSS3** (Estilos personalizados con CSS Grid y Flexbox).
 
-## Expanding the ESLint configuration
+## 📂 Estructura del proyecto
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+```text
+src/
+├── components/
+│   └── EstiloCard.tsx     # Componente reutilizable de tarjeta con desplegable
+├── data/
+│   └── arquitectura.ts    # Modelo de datos (interfaces) y listado de estilos
+├── App.tsx                # Componente principal con lógica de filtrado por época
+├── App.css                # Estilos generales y de tarjetas
+└── main.tsx               # Punto de entrada de la aplicación
