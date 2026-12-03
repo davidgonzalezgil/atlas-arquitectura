@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import type { EstiloArquitectonico } from '../data/arquitectura';
+import type { ObraArte } from '../data/arquitectura';
 
 interface Props {
-  datos: EstiloArquitectonico;
+  datos: ObraArte;
 }
 
 export function EstiloCard({ datos }: Props) {
@@ -18,7 +18,8 @@ export function EstiloCard({ datos }: Props) {
         </span>
         <h2>{datos.estilo}</h2>
         <p className="obra-titulo">
-          <strong>Obra clave:</strong> {datos.obraDestacada} ({datos.ubicacion})
+          <strong>Obra clave:</strong> {datos.obraDestacada}
+          {datos.autor && <> · <em>{datos.autor}</em></>} ({datos.ubicacion})
         </p>
 
         <button
