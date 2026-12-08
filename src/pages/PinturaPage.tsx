@@ -17,7 +17,7 @@ export function PinturaPage() {
   return (
     <div className="contenedor">
       <header className="header">
-        <h1>🖼️ Historia de la Pintura</h1>
+        <h1>Historia de la Pintura</h1>
         <p>De las cuevas prehistóricas a las vanguardias del siglo XX</p>
         <div className="filtros">
           {EPOCAS.map((epoca) => (

@@ -17,7 +17,7 @@ export function EsculturaPage() {
   return (
     <div className="contenedor">
       <header className="header">
-        <h1>🗿 Historia de la Escultura</h1>
+        <h1>Historia de la Escultura</h1>
         <p>La evolución de la forma, el volumen y el movimiento en tres dimensiones</p>
         <div className="filtros">
           {EPOCAS.map((epoca) => (

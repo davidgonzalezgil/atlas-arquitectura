@@ -12,7 +12,7 @@ export function ArquitecturaPage() {
   return (
     <div className="contenedor">
       <header className="header">
-        <h1>🏛️ Historia de la Arquitectura</h1>
+        <h1>Historia de la Arquitectura</h1>
         <p>Un recorrido desde el megalitismo hasta la arquitectura contemporánea</p>
         <div className="filtros">
           {EPOCAS.map((epoca) => (
