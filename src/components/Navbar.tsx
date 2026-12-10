@@ -1,7 +1,12 @@
 import { NavLink } from 'react-router-dom';
 import { useFavoritos } from '../context/FavoritosContext';
 
-export function Navbar() {
+interface Props {
+  modoNoche: boolean;
+  setModoNoche: (valor: boolean) => void;
+}
+
+export function Navbar({ modoNoche, setModoNoche }: Props) {
   const { favoritos } = useFavoritos();
 
   return (
@@ -20,12 +25,25 @@ export function Navbar() {
         <NavLink to="/cronologia" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
           Cronología
         </NavLink>
+        <NavLink to="/comparador" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+          Comparador
+        </NavLink>
+        <NavLink to="/mapa" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+          Mapa
+        </NavLink>
         <NavLink to="/quiz" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
           Quiz
         </NavLink>
         <NavLink to="/favoritos" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
           Mi Colección ({favoritos.length})
         </NavLink>
+        <button
+          className="btn-tema"
+          onClick={() => setModoNoche(!modoNoche)}
+          title="Cambiar iluminación de sala"
+        >
+          {modoNoche ? '☀️ Sala Día' : '🌙 Sala Noche'}
+        </button>
       </div>
     </nav>
   );
