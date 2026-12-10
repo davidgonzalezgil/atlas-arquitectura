@@ -1,24 +1,38 @@
 import { useState } from 'react';
 import type { ObraArte } from '../data/arquitectura';
+import { useFavoritos } from '../context/FavoritosContext';
 
 interface Props {
   datos: ObraArte;
+  disciplina?: 'Arquitectura' | 'Pintura' | 'Escultura';
 }
 
-export function EstiloCard({ datos }: Props) {
+export function EstiloCard({ datos, disciplina = 'Arquitectura' }: Props) {
   const [mostrarResumen, setMostrarResumen] = useState<boolean>(false);
   const [imagenAmpliada, setImagenAmpliada] = useState<boolean>(false);
+  const { toggleFavorito, esFavorito } = useFavoritos();
+
+  const guardado = esFavorito(disciplina, datos.id);
 
   return (
     <>
       <div className="card">
-        <img
-          src={datos.imagen}
-          alt={datos.obraDestacada}
-          className="card-img"
-          onClick={() => setImagenAmpliada(true)}
-          title="Haz clic para ampliar la imagen"
-        />
+        <div className="card-img-wrapper">
+          <img
+            src={datos.imagen}
+            alt={datos.obraDestacada}
+            className="card-img"
+            onClick={() => setImagenAmpliada(true)}
+            title="Haz clic para ampliar la imagen"
+          />
+          <button
+            className={`btn-favorito ${guardado ? 'guardado' : ''}`}
+            onClick={() => toggleFavorito(disciplina, datos.id)}
+            title={guardado ? 'Quitar de Mi Colección' : 'Guardar en Mi Colección'}
+          >
+            {guardado ? '★ Guardada' : '☆ Guardar'}
+          </button>
+        </div>
 
         <div className="card-body">
           <span className="epoca-tag">
