@@ -1,12 +1,15 @@
+/* =========================================
+   PALETA EDITORIAL / CATÁLOGO DE MUSEO
+   ========================================= */
 body {
   margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #eef3f8; /* Porcelana azulada suave */
-  color: #16222f; /* Azul marino profundo */
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  background-color: #f4f3ef; /* Papel lino / blanco hueso mate */
+  color: #1c1b18; /* Tinta carbón */
 }
 
 .contenedor {
-  max-width: 1120px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 2.5rem 1.25rem;
 }
@@ -17,46 +20,48 @@ body {
 }
 
 .header h1 {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 2.2rem;
-  color: #101b27;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #141311;
   margin-bottom: 0.5rem;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.6px;
 }
 
 .header p {
-  color: #4f6378;
+  color: #5c5850;
   font-size: 1.05rem;
 }
 
 .filtros {
   display: flex;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   flex-wrap: wrap;
-  margin-top: 1.6rem;
+  margin-top: 1.5rem;
 }
 
 .btn-filtro {
-  padding: 0.55rem 1.15rem;
-  border: 1px solid #c5d3e2;
-  background: #ffffff;
-  color: #3d5268;
-  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid #d4d0c5;
+  background: #fcfbf8;
+  color: #46433c;
+  border-radius: 6px;
   font-weight: 600;
+  font-size: 0.9rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .btn-filtro:hover {
-  border-color: #255b8a;
-  color: #255b8a;
+  border-color: #7c2d36;
+  color: #7c2d36;
 }
 
 .btn-filtro.activo {
-  background: #255b8a; /* Azul Prusia / Cobalto clásico */
-  color: #ffffff;
-  border-color: #255b8a;
+  background: #7c2d36; /* Burdeos / Granate galería */
+  color: #fcfbf8;
+  border-color: #7c2d36;
 }
 
 .grid-estilos {
@@ -79,24 +84,26 @@ body {
 }
 
 .card {
-  background: #ffffff;
-  border: 1px solid #d5e0ec;
-  border-radius: 12px;
+  background: #fcfbf8;
+  border: 1px solid #dfdcd2;
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 6px 18px rgba(18, 38, 63, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 3px 10px rgba(24, 22, 18, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px rgba(18, 38, 63, 0.13);
+  transform: translateY(-3px);
+  border-color: #bfb9aa;
+  box-shadow: 0 10px 22px rgba(24, 22, 18, 0.1);
 }
 
 .card-img {
   width: 100%;
   height: 215px;
   object-fit: cover;
-  border-bottom: 1px solid #d5e0ec;
+  border-bottom: 1px solid #dfdcd2;
+  cursor: zoom-in;
 }
 
 .card-body {
@@ -105,57 +112,57 @@ body {
 
 .epoca-tag {
   display: inline-block;
-  font-size: 0.75rem;
-  background: #dce8f5;
-  color: #1d4e7a; /* Azul acero intenso */
-  padding: 0.28rem 0.65rem;
+  font-size: 0.72rem;
+  background: #e7ebe4; /* Verde salvia muy suave */
+  color: #354a3a; /* Verde bosque apagado */
+  padding: 0.25rem 0.6rem;
   border-radius: 4px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
 }
 
 .card-body h2 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Georgia', 'Times New Roman', serif;
   margin: 0.75rem 0 0.35rem;
-  font-size: 1.4rem;
-  color: #101b27;
+  font-size: 1.38rem;
+  color: #141311;
 }
 
 .obra-titulo {
   font-size: 0.92rem;
-  color: #4f6378;
+  color: #5c5850;
   margin-bottom: 1.2rem;
 }
 
 .btn-desplegable {
   width: 100%;
-  padding: 0.7rem;
-  background-color: #16222f;
-  color: #f4f7fb;
+  padding: 0.68rem;
+  background-color: #1c1b18;
+  color: #f4f3ef;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
 .btn-desplegable:hover {
-  background-color: #255b8a;
+  background-color: #7c2d36;
 }
 
 .desplegable-contenido {
   margin-top: 1.1rem;
   padding-top: 1.1rem;
-  border-top: 1px dashed #c5d3e2;
+  border-top: 1px solid #e4e0d5;
   font-size: 0.93rem;
-  line-height: 1.55;
-  color: #263749;
+  line-height: 1.58;
+  color: #33312b;
 }
 
 .desplegable-contenido h4 {
   margin: 0.9rem 0 0.45rem;
-  color: #255b8a;
+  color: #7c2d36;
   font-size: 0.95rem;
 }
 
@@ -168,59 +175,64 @@ body {
   margin-bottom: 0.25rem;
 }
 
+/* =========================================
+   BARRA DE NAVEGACIÓN
+   ========================================= */
 .navbar {
-  background-color: #13202e;
-  color: #f4f7fb;
-  padding: 1rem 2rem;
+  width: 100%;
+  background-color: #161513; /* Negro carbón cálido */
+  color: #f4f3ef;
+  padding: 0.95rem 2.2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  box-shadow: 0 2px 10px rgba(10, 22, 36, 0.2);
+  border-bottom: 1px solid #2b2925;
 }
 
 .navbar-brand {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Georgia', 'Times New Roman', serif;
   font-size: 1.25rem;
   font-weight: bold;
-  color: #dce8f5;
+  color: #f4f3ef;
+  letter-spacing: 0.3px;
 }
 
 .navbar-links {
   display: flex;
-  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .nav-link {
-  color: #b8c9dc;
+  color: #b5b0a4;
   text-decoration: none;
-  padding: 0.45rem 1rem;
-  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
   font-weight: 600;
-  transition: all 0.2s ease;
+  font-size: 0.92rem;
+  transition: all 0.18s ease;
 }
 
 .nav-link:hover {
-  background-color: #21354b;
+  background-color: #262420;
   color: #ffffff;
 }
 
 .nav-link.active {
-  background-color: #255b8a;
+  background-color: #7c2d36;
   color: #ffffff;
 }
 
-/* Cursor de lupa en la imagen de la tarjeta */
-.card-img {
-  cursor: zoom-in;
-}
-
-/* Visor de imagen ampliada (Lightbox) */
+/* =========================================
+   VISOR DE IMAGEN AMPLIADA (LIGHTBOX)
+   ========================================= */
 .modal-fondo {
   position: fixed;
   inset: 0;
-  background-color: rgba(13, 22, 33, 0.88);
+  background-color: rgba(16, 15, 13, 0.9);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -233,11 +245,11 @@ body {
   position: relative;
   max-width: 900px;
   width: 100%;
-  background: #13202e;
-  border-radius: 12px;
+  background: #1c1b18;
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  border: 1px solid #2b425b;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  border: 1px solid #36332d;
 }
 
 .modal-img {
@@ -245,7 +257,7 @@ body {
   max-height: 75vh;
   object-fit: contain;
   display: block;
-  background-color: #0b131d;
+  background-color: #11100e;
 }
 
 .modal-cerrar {
@@ -255,10 +267,10 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: none;
-  background-color: rgba(19, 32, 46, 0.85);
+  border: 1px solid #444038;
+  background-color: rgba(22, 21, 19, 0.88);
   color: #ffffff;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -267,16 +279,16 @@ body {
 }
 
 .modal-cerrar:hover {
-  background-color: #255b8a;
+  background-color: #7c2d36;
 }
 
 .modal-pie {
   padding: 1rem 1.4rem;
-  color: #f4f7fb;
+  color: #f4f3ef;
 }
 
 .modal-pie h3 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Georgia', 'Times New Roman', serif;
   margin: 0 0 0.25rem;
   font-size: 1.2rem;
 }
@@ -284,19 +296,17 @@ body {
 .modal-pie p {
   margin: 0;
   font-size: 0.9rem;
-  color: #b8c9dc;
+  color: #b5b0a4;
 }
 
 @keyframes aparecer {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* Buscador y panel de filtros */
+/* =========================================
+   BUSCADOR Y PANEL DE FILTROS
+   ========================================= */
 .panel-filtros {
   margin-top: 1.6rem;
 }
@@ -313,26 +323,28 @@ body {
 .input-buscador {
   flex: 1;
   padding: 0.65rem 1.1rem;
-  border: 1px solid #c5d3e2;
-  border-radius: 999px;
+  border: 1px solid #d4d0c5;
+  border-radius: 6px;
   font-size: 0.95rem;
-  background: #ffffff;
-  color: #16222f;
+  background: #fcfbf8;
+  color: #1c1b18;
   outline: none;
 }
 
 .input-buscador:focus {
-  border-color: #255b8a;
-  box-shadow: 0 0 0 3px rgba(37, 91, 138, 0.15);
+  border-color: #7c2d36;
+  box-shadow: 0 0 0 3px rgba(124, 45, 54, 0.14);
 }
 
 .contador-resultados {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #4f6378;
+  color: #5c5850;
 }
 
-/* Botón de Favorito en tarjeta */
+/* =========================================
+   BOTÓN FAVORITO Y AUDIOGUÍA
+   ========================================= */
 .card-img-wrapper {
   position: relative;
 }
@@ -342,10 +354,10 @@ body {
   top: 0.65rem;
   right: 0.65rem;
   padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(19, 32, 46, 0.8);
-  color: #ffffff;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(22, 21, 19, 0.82);
+  color: #f4f3ef;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
@@ -354,48 +366,97 @@ body {
 
 .btn-favorito:hover,
 .btn-favorito.guardado {
-  background: #255b8a;
+  background: #7c2d36;
   border-color: #ffffff;
 }
 
-/* Cronología y mensajes vacíos */
+.card-acciones {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.card-acciones .btn-desplegable {
+  flex: 1;
+}
+
+.btn-audio {
+  padding: 0.68rem 0.9rem;
+  background-color: #ece9e0;
+  color: #2b2925;
+  border: 1px solid #d4d0c5;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-audio:hover,
+.btn-audio.activo {
+  background-color: #354a3a; /* Verde salvia oscuro al reproducir */
+  color: #ffffff;
+  border-color: #354a3a;
+}
+
+.btn-tema {
+  background-color: #262420;
+  color: #f4f3ef;
+  border: 1px solid #3f3b34;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-tema:hover {
+  background-color: #7c2d36;
+  border-color: #7c2d36;
+}
+
+/* =========================================
+   CRONOLOGÍA Y MENSAJES VACÍOS
+   ========================================= */
 .bloque-cronologia {
   margin-bottom: 3rem;
 }
 
 .subtitulo-seccion {
-  font-family: Georgia, 'Times New Roman', serif;
-  color: #101b27;
-  border-bottom: 2px solid #c5d3e2;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  color: #141311;
+  border-bottom: 2px solid #d4d0c5;
   padding-bottom: 0.5rem;
   margin-bottom: 1.5rem;
 }
 
 .mensaje-vacio {
   text-align: center;
-  color: #4f6378;
+  color: #5c5850;
   padding: 2rem;
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px dashed #c5d3e2;
+  background: #fcfbf8;
+  border-radius: 8px;
+  border: 1px dashed #c8c3b6;
 }
 
-/* Quiz */
+/* =========================================
+   QUIZ
+   ========================================= */
 .quiz-card {
   max-width: 640px;
   margin: 0 auto;
-  background: #ffffff;
-  border: 1px solid #d5e0ec;
-  border-radius: 12px;
+  background: #fcfbf8;
+  border: 1px solid #dfdcd2;
+  border-radius: 8px;
   padding: 1.75rem;
-  box-shadow: 0 8px 24px rgba(18, 38, 63, 0.08);
+  box-shadow: 0 6px 20px rgba(24, 22, 18, 0.07);
 }
 
 .quiz-progreso {
   display: flex;
   justify-content: space-between;
   font-weight: 700;
-  color: #255b8a;
+  color: #7c2d36;
   margin-bottom: 1rem;
   font-size: 0.9rem;
 }
@@ -404,12 +465,12 @@ body {
   width: 100%;
   height: 290px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 6px;
   margin-bottom: 1rem;
 }
 
 .quiz-pista {
-  color: #3d5268;
+  color: #46433c;
   margin-bottom: 1.2rem;
   text-align: center;
 }
@@ -428,30 +489,30 @@ body {
 
 .btn-opcion {
   padding: 0.75rem 1rem;
-  border: 1px solid #c5d3e2;
-  background: #f8fbff;
-  color: #16222f;
-  border-radius: 8px;
+  border: 1px solid #d4d0c5;
+  background: #f4f3ef;
+  color: #1c1b18;
+  border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .btn-opcion:hover:not(:disabled) {
-  border-color: #255b8a;
-  background: #dce8f5;
+  border-color: #7c2d36;
+  background: #ebe6dc;
 }
 
 .btn-opcion.correcta {
-  background: #1f7a4c;
+  background: #2f5e3e;
   color: #ffffff;
-  border-color: #1f7a4c;
+  border-color: #2f5e3e;
 }
 
 .btn-opcion.incorrecta {
-  background: #b83232;
+  background: #962b2b;
   color: #ffffff;
-  border-color: #b83232;
+  border-color: #962b2b;
 }
 
 .quiz-resultado {
@@ -463,52 +524,9 @@ body {
   margin: 1.5rem 0;
 }
 
-/* Botones de tarjeta con Audioguía */
-.card-acciones {
-  display: flex;
-  gap: 0.55rem;
-}
-
-.card-acciones .btn-desplegable {
-  flex: 1;
-}
-
-.btn-audio {
-  padding: 0.7rem 0.9rem;
-  background-color: #dce8f5;
-  color: #1d4e7a;
-  border: 1px solid #b5cbe2;
-  border-radius: 8px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-}
-
-.btn-audio:hover,
-.btn-audio.activo {
-  background-color: #255b8a;
-  color: #ffffff;
-  border-color: #255b8a;
-}
-
-/* Botón Tema Día / Noche en Navbar */
-.btn-tema {
-  background-color: #21354b;
-  color: #f4f7fb;
-  border: 1px solid #395575;
-  padding: 0.45rem 0.9rem;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-tema:hover {
-  background-color: #255b8a;
-}
-
-/* Comparador Cara a Cara */
+/* =========================================
+   COMPARADOR CARA A CARA
+   ========================================= */
 .comparador-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -523,22 +541,22 @@ body {
 }
 
 .comparador-columna {
-  background: #ffffff;
-  border: 1px solid #d5e0ec;
-  border-radius: 12px;
+  background: #fcfbf8;
+  border: 1px solid #dfdcd2;
+  border-radius: 8px;
   padding: 1.4rem;
-  box-shadow: 0 6px 18px rgba(18, 38, 63, 0.06);
+  box-shadow: 0 4px 14px rgba(24, 22, 18, 0.05);
 }
 
 .select-obra {
   width: 100%;
   padding: 0.65rem 0.9rem;
-  border-radius: 8px;
-  border: 1px solid #c5d3e2;
+  border-radius: 6px;
+  border: 1px solid #d4d0c5;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #16222f;
-  background-color: #f8fbff;
+  color: #1c1b18;
+  background-color: #f4f3ef;
   margin-bottom: 1rem;
 }
 
@@ -546,12 +564,12 @@ body {
   width: 100%;
   height: 270px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 6px;
   margin-bottom: 1rem;
 }
 
 .comparador-datos h2 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Georgia', 'Times New Roman', serif;
   margin: 0.75rem 0 1rem;
   font-size: 1.45rem;
 }
@@ -561,17 +579,19 @@ body {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.5rem 0;
-  border-bottom: 1px solid #e6eef6;
+  border-bottom: 1px solid #e6e2d8;
   font-size: 0.92rem;
 }
 
 .comparador-resumen {
   margin: 1rem 0;
-  line-height: 1.55;
+  line-height: 1.58;
   font-size: 0.94rem;
 }
 
-/* Mapa Interactivo */
+/* =========================================
+   MAPA INTERACTIVO
+   ========================================= */
 .mapa-layout {
   display: grid;
   grid-template-columns: 1.55fr 1fr;
@@ -588,18 +608,19 @@ body {
 .mapa-canvas {
   position: relative;
   height: 500px;
-  border-radius: 14px;
-  background: radial-gradient(circle at 40% 45%, #1d3652 0%, #102033 70%, #0b1624 100%);
-  border: 1px solid #2c4868;
+  border-radius: 8px;
+  background: radial-gradient(circle at 42% 45%, #282622 0%, #191815 70%, #11100e 100%);
+  border: 1px solid #3a3730;
   overflow: hidden;
-  box-shadow: 0 10px 28px rgba(10, 22, 36, 0.22);
+  box-shadow: 0 10px 26px rgba(16, 15, 13, 0.22);
 }
 
 .mapa-cuadricula {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(244, 243, 239, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 243, 239, 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -608,7 +629,7 @@ body {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 1.5px;
-  color: rgba(184, 201, 220, 0.35);
+  color: rgba(212, 208, 197, 0.32);
   pointer-events: none;
 }
 
@@ -625,20 +646,20 @@ body {
 }
 
 .chincheta-punto {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
-  background-color: #63b3ed;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 10px rgba(99, 179, 237, 0.8);
+  background-color: #d97757; /* Terracota / cobre */
+  border: 2px solid #fcfbf8;
+  box-shadow: 0 0 10px rgba(217, 119, 87, 0.8);
   transition: transform 0.2s ease;
 }
 
 .chincheta:hover .chincheta-punto,
 .chincheta.activa .chincheta-punto {
   transform: scale(1.45);
-  background-color: #f6ad55;
-  box-shadow: 0 0 14px rgba(246, 173, 85, 0.95);
+  background-color: #e5b567; /* Dorado ocre */
+  box-shadow: 0 0 14px rgba(229, 181, 103, 0.95);
 }
 
 .chincheta.activa {
@@ -646,9 +667,9 @@ body {
 }
 
 .chincheta-label {
-  margin-top: 3px;
-  background: rgba(11, 22, 36, 0.85);
-  color: #f4f7fb;
+  margin-top: 4px;
+  background: rgba(17, 16, 14, 0.9);
+  color: #f4f3ef;
   font-size: 0.68rem;
   padding: 2px 6px;
   border-radius: 4px;
@@ -664,11 +685,11 @@ body {
 }
 
 .mapa-detalle {
-  background: #ffffff;
-  border: 1px solid #d5e0ec;
-  border-radius: 14px;
+  background: #fcfbf8;
+  border: 1px solid #dfdcd2;
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 6px 18px rgba(18, 38, 63, 0.08);
+  box-shadow: 0 4px 14px rgba(24, 22, 18, 0.06);
 }
 
 .mapa-detalle-img {
@@ -682,7 +703,7 @@ body {
 }
 
 .mapa-detalle-body h2 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Georgia', 'Times New Roman', serif;
   margin: 0.6rem 0 0.3rem;
   font-size: 1.35rem;
 }
@@ -690,13 +711,13 @@ body {
 .mapa-coords {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #255b8a;
+  color: #7c2d36;
   margin: 0.6rem 0;
 }
 
 .mapa-resumen {
   font-size: 0.92rem;
-  line-height: 1.5;
+  line-height: 1.55;
   margin-bottom: 1.1rem;
 }
 
@@ -707,92 +728,284 @@ body {
 }
 
 /* =========================================
-   MODO NOCHE ("SALA DE MUSEO")
+   QR DE SALA, GLOSARIO Y LOGROS
+   ========================================= */
+.modal-pie-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-qr {
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #444038;
+  background-color: #262420;
+  color: #f4f3ef;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-qr:hover {
+  background-color: #7c2d36;
+  border-color: #7c2d36;
+}
+
+.qr-panel {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1rem 1.4rem;
+  background-color: #11100e;
+  border-top: 1px solid #36332d;
+  color: #e6e2d8;
+}
+
+.qr-img {
+  width: 96px;
+  height: 96px;
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.glosario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+@media (max-width: 720px) {
+  .glosario-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.glosario-card {
+  background: #fcfbf8;
+  border: 1px solid #dfdcd2;
+  border-radius: 8px;
+  padding: 1.35rem;
+  box-shadow: 0 3px 10px rgba(24, 22, 18, 0.05);
+}
+
+.glosario-card h3 {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  margin: 0.65rem 0 0.45rem;
+  font-size: 1.25rem;
+}
+
+.glosario-card p {
+  line-height: 1.55;
+  font-size: 0.94rem;
+  margin: 0 0 0.85rem;
+}
+
+.glosario-ejemplo {
+  font-size: 0.85rem;
+  color: #354a3a;
+  background: #e7ebe4;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+}
+
+.panel-logros {
+  margin-bottom: 2.2rem;
+}
+
+.stats-resumen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.stats-resumen > div {
+  background: #fcfbf8;
+  border: 1px solid #dfdcd2;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.stats-resumen strong {
+  display: block;
+  font-size: 1.5rem;
+  color: #7c2d36;
+}
+
+.stats-resumen span {
+  font-size: 0.85rem;
+  color: #5c5850;
+}
+
+.medallas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 760px) {
+  .stats-resumen,
+  .medallas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.medalla-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: 8px;
+  background: #fcfbf8;
+  border: 1px solid #dfdcd2;
+  opacity: 0.55;
+}
+
+.medalla-card.desbloqueada {
+  opacity: 1;
+  border-color: #7c2d36;
+  box-shadow: 0 4px 12px rgba(124, 45, 54, 0.1);
+}
+
+.medalla-icono {
+  font-size: 1.6rem;
+}
+
+.medalla-card p {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: #5c5850;
+}
+
+/* =========================================
+   MODO NOCHE ("SALA DE EXPOSICIÓN OSCURA")
    ========================================= */
 body.tema-noche {
-  background-color: #0d1622;
-  color: #e6eef8;
+  background-color: #12110f;
+  color: #e8e5de;
 }
 
 body.tema-noche .header h1,
 body.tema-noche .card-body h2,
 body.tema-noche .subtitulo-seccion,
 body.tema-noche .comparador-datos h2,
-body.tema-noche .mapa-detalle-body h2 {
-  color: #f4f8fd;
+body.tema-noche .mapa-detalle-body h2,
+body.tema-noche .glosario-card h3 {
+  color: #f6f4ef;
 }
 
 body.tema-noche .header p,
 body.tema-noche .obra-titulo,
 body.tema-noche .contador-resultados,
-body.tema-noche .quiz-pista {
-  color: #9eb3c9;
+body.tema-noche .quiz-pista,
+body.tema-noche .stats-resumen span,
+body.tema-noche .medalla-card p {
+  color: #a39e93;
 }
 
 body.tema-noche .card,
 body.tema-noche .comparador-columna,
 body.tema-noche .mapa-detalle,
 body.tema-noche .quiz-card,
-body.tema-noche .mensaje-vacio {
-  background-color: #152334;
-  border-color: #263c56;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+body.tema-noche .mensaje-vacio,
+body.tema-noche .glosario-card,
+body.tema-noche .stats-resumen > div,
+body.tema-noche .medalla-card {
+  background-color: #1b1a17;
+  border-color: #2f2d28;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 body.tema-noche .card-img {
-  border-bottom-color: #263c56;
+  border-bottom-color: #2f2d28;
 }
 
-body.tema-noche .epoca-tag {
-  background-color: #213954;
-  color: #8cc4f8;
+body.tema-noche .epoca-tag,
+body.tema-noche .glosario-ejemplo {
+  background-color: #263128;
+  color: #9ec4a6;
 }
 
 body.tema-noche .btn-filtro,
 body.tema-noche .input-buscador,
 body.tema-noche .select-obra,
 body.tema-noche .btn-opcion {
-  background-color: #152334;
-  border-color: #2c4664;
-  color: #dce8f5;
+  background-color: #1b1a17;
+  border-color: #38352f;
+  color: #e8e5de;
 }
 
 body.tema-noche .btn-filtro:hover,
 body.tema-noche .btn-opcion:hover:not(:disabled) {
-  border-color: #5ca4e6;
+  border-color: #b54854;
   color: #ffffff;
-  background-color: #1e334b;
+  background-color: #262420;
 }
 
 body.tema-noche .btn-filtro.activo {
-  background-color: #2b6ca3;
-  border-color: #2b6ca3;
+  background-color: #8f3640;
+  border-color: #8f3640;
   color: #ffffff;
 }
 
 body.tema-noche .btn-desplegable {
-  background-color: #255b8a;
+  background-color: #8f3640;
 }
 
 body.tema-noche .btn-desplegable:hover {
-  background-color: #3274ad;
+  background-color: #a6414c;
 }
 
 body.tema-noche .btn-audio {
-  background-color: #1e334b;
-  color: #9bcbf7;
-  border-color: #305075;
+  background-color: #262420;
+  color: #d8d3c8;
+  border-color: #3d3a33;
+}
+
+body.tema-noche .btn-audio:hover,
+body.tema-noche .btn-audio.activo {
+  background-color: #3b5742;
+  color: #ffffff;
+  border-color: #3b5742;
 }
 
 body.tema-noche .desplegable-contenido {
-  border-top-color: #2c4664;
-  color: #cbd9e8;
+  border-top-color: #2f2d28;
+  color: #d2cec4;
 }
 
-body.tema-noche .desplegable-contenido h4 {
-  color: #7ab8f0;
+body.tema-noche .desplegable-contenido h4,
+body.tema-noche .quiz-progreso,
+body.tema-noche .stats-resumen strong,
+body.tema-noche .mapa-coords {
+  color: #d96b77;
 }
 
 body.tema-noche .fila-comparativa {
-  border-bottom-color: #263c56;
+  border-bottom-color: #2f2d28;
+}
+
+/* =========================================
+   IMPRESIÓN / EXPORTAR GUÍA PDF
+   ========================================= */
+@media print {
+  .navbar,
+  .no-imprimir,
+  .btn-favorito,
+  .card-acciones {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .grid-estilos {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
 }

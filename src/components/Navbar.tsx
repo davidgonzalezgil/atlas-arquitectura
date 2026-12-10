@@ -31,6 +31,9 @@ export function Navbar({ modoNoche, setModoNoche }: Props) {
         <NavLink to="/mapa" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
           Mapa
         </NavLink>
+        <NavLink to="/glosario" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+          Glosario
+        </NavLink>
         <NavLink to="/quiz" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
           Quiz
         </NavLink>

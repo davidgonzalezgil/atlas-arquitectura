@@ -29,6 +29,8 @@ export const COORDENADAS_OBRAS: UbicacionMapa[] = [
   { clave: 'Pintura-3', lat: 40.4138, lng: -3.6921, ciudad: 'Madrid, España' },
   { clave: 'Pintura-4', lat: 48.8594, lng: 2.2672, ciudad: 'París, Francia' },
   { clave: 'Pintura-5', lat: 40.4086, lng: -3.6946, ciudad: 'Madrid, España' },
+  { clave: 'Pintura-6', lat: 51.5089, lng: -0.1283, ciudad: 'Londres, Reino Unido' },
+  { clave: 'Pintura-7', lat: 40.4138, lng: -3.6921, ciudad: 'Madrid, España' },
 
   // Escultura
   { clave: 'Escultura-1', lat: 48.2052, lng: 16.3598, ciudad: 'Viena, Austria' },

@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { listaEstilos, type ObraArte } from '../data/arquitectura';
 import { listaPintura } from '../data/pintura';
 import { listaEscultura } from '../data/escultura';
+import { useProgreso } from '../context/ProgresoContext';
 
 interface Pregunta {
   obra: ObraArte;
@@ -9,6 +10,8 @@ interface Pregunta {
 }
 
 export function QuizPage() {
+  const { registrarResultadoQuiz } = useProgreso();
+
   const todasLasObras = useMemo(
     () => [...listaEstilos, ...listaPintura, ...listaEscultura],
     []
@@ -49,6 +52,7 @@ export function QuizPage() {
       setIndice((prev) => prev + 1);
       setSeleccionada(null);
     } else {
+      registrarResultadoQuiz(aciertos);
       setTerminado(true);
     }
   };

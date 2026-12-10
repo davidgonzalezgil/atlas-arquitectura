@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { ObraArte } from '../data/arquitectura';
 import { useFavoritos } from '../context/FavoritosContext';
+import { useProgreso } from '../context/ProgresoContext';
 
 interface Props {
   datos: ObraArte;
@@ -10,8 +11,11 @@ interface Props {
 export function EstiloCard({ datos, disciplina = 'Arquitectura' }: Props) {
   const [mostrarResumen, setMostrarResumen] = useState<boolean>(false);
   const [imagenAmpliada, setImagenAmpliada] = useState<boolean>(false);
+  const [mostrarQR, setMostrarQR] = useState<boolean>(false);
   const [reproduciendo, setReproduciendo] = useState<boolean>(false);
+
   const { toggleFavorito, esFavorito } = useFavoritos();
+  const { registrarAudioEscuchado } = useProgreso();
 
   const guardado = esFavorito(disciplina, datos.id);
 
@@ -46,9 +50,13 @@ export function EstiloCard({ datos, disciplina = 'Arquitectura' }: Props) {
     locucion.onend = () => setReproduciendo(false);
     locucion.onerror = () => setReproduciendo(false);
 
+    registrarAudioEscuchado(`${disciplina}-${datos.id}`);
     setReproduciendo(true);
     window.speechSynthesis.speak(locucion);
   };
+
+  const urlFichaQR = `${window.location.origin}/?obra=${encodeURIComponent(datos.obraDestacada)}`;
+  const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(urlFichaQR)}`;
 
   return (
     <>
@@ -58,7 +66,10 @@ export function EstiloCard({ datos, disciplina = 'Arquitectura' }: Props) {
             src={datos.imagen}
             alt={datos.obraDestacada}
             className="card-img"
-            onClick={() => setImagenAmpliada(true)}
+            onClick={() => {
+              setMostrarQR(false);
+              setImagenAmpliada(true);
+            }}
             title="Haz clic para ampliar la imagen"
           />
           <button
@@ -125,13 +136,32 @@ export function EstiloCard({ datos, disciplina = 'Arquitectura' }: Props) {
               alt={datos.obraDestacada}
               className="modal-img"
             />
-            <div className="modal-pie">
-              <h3>{datos.obraDestacada}</h3>
-              <p>
-                {datos.estilo}
-                {datos.autor && ` · ${datos.autor}`} ({datos.ubicacion})
-              </p>
+            <div className="modal-pie modal-pie-flex">
+              <div>
+                <h3>{datos.obraDestacada}</h3>
+                <p>
+                  {datos.estilo}
+                  {datos.autor && ` · ${datos.autor}`} ({datos.ubicacion})
+                </p>
+              </div>
+
+              <button
+                className="btn-qr"
+                onClick={() => setMostrarQR(!mostrarQR)}
+              >
+                {mostrarQR ? 'Ocultar QR' : '📱 QR de Sala'}
+              </button>
             </div>
+
+            {mostrarQR && (
+              <div className="qr-panel">
+                <img src={qrImgUrl} alt={`QR de ${datos.obraDestacada}`} className="qr-img" />
+                <div>
+                  <strong>Cartela Digital de Museo</strong>
+                  <p>Escanea este código desde tu móvil para abrir la ficha en sala.</p>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
