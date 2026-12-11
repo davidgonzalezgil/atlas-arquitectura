@@ -12,6 +12,7 @@ import { MapaPage } from './pages/MapaPage';
 import { GlosarioPage } from './pages/GlosarioPage';
 import { QuizPage } from './pages/QuizPage';
 import { FavoritosPage } from './pages/FavoritosPage';
+import { AdminPage } from './pages/AdminPage';
 import './App.css';
 
 function App() {
@@ -39,6 +40,7 @@ function App() {
             <Route path="/glosario" element={<GlosarioPage />} />
             <Route path="/quiz" element={<QuizPage />} />
             <Route path="/favoritos" element={<FavoritosPage />} />
+            <Route path="/admin" element={<AdminPage />} />
           </Routes>
         </BrowserRouter>
       </FavoritosProvider>

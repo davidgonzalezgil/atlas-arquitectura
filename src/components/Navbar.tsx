@@ -1,52 +1,59 @@
 import { NavLink } from 'react-router-dom';
-import { useFavoritos } from '../context/FavoritosContext';
 
-interface Props {
+interface NavbarProps {
   modoNoche: boolean;
-  setModoNoche: (valor: boolean) => void;
+  setModoNoche: (val: boolean) => void;
 }
 
-export function Navbar({ modoNoche, setModoNoche }: Props) {
-  const { favoritos } = useFavoritos();
-
+export function Navbar({ modoNoche, setModoNoche }: NavbarProps) {
   return (
     <nav className="navbar">
-      <div className="navbar-brand">Historia del Arte</div>
-      <div className="navbar-links">
-        <NavLink to="/" end className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-          Arquitectura
+      <div className="navbar-inner">
+        <NavLink to="/" className="navbar-brand">
+          Atlas de Arte
         </NavLink>
-        <NavLink to="/pintura" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-          Pintura
-        </NavLink>
-        <NavLink to="/escultura" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-          Escultura
-        </NavLink>
-        <NavLink to="/cronologia" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-          Cronología
-        </NavLink>
-        <NavLink to="/comparador" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-          Comparador
-        </NavLink>
-        <NavLink to="/mapa" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-          Mapa
-        </NavLink>
-        <NavLink to="/glosario" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-          Glosario
-        </NavLink>
-        <NavLink to="/quiz" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-          Quiz
-        </NavLink>
-        <NavLink to="/favoritos" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-          Mi Colección ({favoritos.length})
-        </NavLink>
-        <button
-          className="btn-tema"
-          onClick={() => setModoNoche(!modoNoche)}
-          title="Cambiar iluminación de sala"
-        >
-          {modoNoche ? '☀️ Sala Día' : '🌙 Sala Noche'}
-        </button>
+
+        <div className="navbar-links">
+          <NavLink to="/" end className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            Arquitectura
+          </NavLink>
+          <NavLink to="/pintura" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            Pintura
+          </NavLink>
+          <NavLink to="/escultura" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            Escultura
+          </NavLink>
+          <NavLink to="/cronologia" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            Cronología
+          </NavLink>
+          <NavLink to="/comparador" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            Comparador
+          </NavLink>
+          <NavLink to="/mapa" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            Mapa
+          </NavLink>
+          <NavLink to="/glosario" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            Glosario
+          </NavLink>
+          <NavLink to="/quiz" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            Quiz
+          </NavLink>
+          <NavLink to="/favoritos" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            Favoritos
+          </NavLink>
+          <NavLink to="/admin" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            Admin BD
+          </NavLink>
+
+          <button
+            type="button"
+            className="btn-filtro"
+            onClick={() => setModoNoche(!modoNoche)}
+            title="Cambiar tema"
+          >
+            {modoNoche ? '☀️ Día' : '🌙 Noche'}
+          </button>
+        </div>
       </div>
     </nav>
   );
