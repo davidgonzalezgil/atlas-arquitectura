@@ -3,12 +3,14 @@ import { listaEscultura } from '../data/escultura';
 import type { EpocaHistorica } from '../data/arquitectura';
 import { EstiloCard } from '../components/EstiloCard';
 import { BarraBusqueda } from '../components/BarraBusqueda';
+import { useObrasDisciplina } from '../hooks/useObrasDisciplina';
 
 export function EsculturaPage() {
+  const obras = useObrasDisciplina('Escultura', listaEscultura);
   const [epocaActiva, setEpocaActiva] = useState<EpocaHistorica | 'Todas'>('Todas');
   const [busqueda, setBusqueda] = useState<string>('');
 
-  const obrasFiltradas = listaEscultura.filter((obra) => {
+  const obrasFiltradas = obras.filter((obra) => {
     const coincideEpoca = epocaActiva === 'Todas' || obra.epoca === epocaActiva;
     const texto = busqueda.toLowerCase();
     const coincideTexto =
@@ -38,7 +40,7 @@ export function EsculturaPage() {
       ) : (
         <div className="grid-estilos">
           {obrasFiltradas.map((obra) => (
-            <EstiloCard key={obra.id} datos={obra} disciplina="Escultura" />
+            <EstiloCard key={`${obra.id}-${obra.obraDestacada}`} datos={obra} disciplina="Escultura" />
           ))}
         </div>
       )}

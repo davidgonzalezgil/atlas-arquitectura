@@ -25,6 +25,16 @@ export async function crearObraAPI(obra: Omit<ObraBackend, 'id'>): Promise<ObraB
   return res.json();
 }
 
+export async function actualizarObraAPI(id: number, obra: Omit<ObraBackend, 'id'>): Promise<ObraBackend> {
+  const res = await fetch(`${API_URL}/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(obra),
+  });
+  if (!res.ok) throw new Error('No se pudo actualizar la obra');
+  return res.json();
+}
+
 export async function eliminarObraAPI(id: number): Promise<void> {
   const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
   if (!res.ok) throw new Error('No se pudo eliminar la obra');

@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { listaEstilos, type EpocaHistorica } from '../data/arquitectura';
 import { EstiloCard } from '../components/EstiloCard';
 import { BarraBusqueda } from '../components/BarraBusqueda';
+import { useObrasDisciplina } from '../hooks/useObrasDisciplina';
 
 export function ArquitecturaPage() {
+  const obras = useObrasDisciplina('Arquitectura', listaEstilos);
   const [epocaActiva, setEpocaActiva] = useState<EpocaHistorica | 'Todas'>('Todas');
   const [busqueda, setBusqueda] = useState<string>('');
 
-  const obrasFiltradas = listaEstilos.filter((obra) => {
+  const obrasFiltradas = obras.filter((obra) => {
     const coincideEpoca = epocaActiva === 'Todas' || obra.epoca === epocaActiva;
     const texto = busqueda.toLowerCase();
     const coincideTexto =
@@ -37,7 +39,7 @@ export function ArquitecturaPage() {
       ) : (
         <div className="grid-estilos">
           {obrasFiltradas.map((obra) => (
-            <EstiloCard key={obra.id} datos={obra} disciplina="Arquitectura" />
+            <EstiloCard key={`${obra.id}-${obra.obraDestacada}`} datos={obra} disciplina="Arquitectura" />
           ))}
         </div>
       )}

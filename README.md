@@ -1,29 +1,32 @@
-# 🏛️ Atlas de Historia de la Arquitectura
+# Atlas de Arte — Plataforma Interactiva Full-Stack (TFG)
 
-Aplicación web interactiva desarrollada con **React** y **TypeScript** que propone un recorrido cronológico por los principales estilos arquitectónicos de la historia del arte, desde el megalitismo hasta el deconstructivismo contemporáneo.
+Aplicación web interactiva para el estudio, comparación y gestión de la Historia del Arte (Arquitectura, Pintura y Escultura). Combina un cliente SPA desarrollado en **React + TypeScript** con una API REST en **Java Spring Boot** conectada a **MySQL**.
 
-## ✨ Características
+---
 
-* **Recorrido cronológico completo:** 15 estilos arquitectónicos fundamentales ilustrados con su obra más representativa y ubicación.
-* **Filtrado por épocas históricas:** Navegación rápida entre *Antigüedad*, *Edad Media*, *Edad Moderna*, *Siglo XIX* y *Siglo XX - XXI*.
-* **Tarjetas interactivas:** Cada obra incluye un panel desplegable con su contexto histórico y un listado de sus características técnicas y estéticas principales.
-* **Diseño responsivo:** Cuadrícula adaptable a cualquier tamaño de pantalla mediante CSS Grid.
+## Arquitectura y Stack Tecnológico
 
-## 🛠️ Tecnologías utilizadas
+* **Frontend (`/`):** React 19, TypeScript, Vite, React Router DOM, Leaflet (mapa interactivo) y Context API (gestión de favoritos, progreso de estudio y tema día/noche).
+* **Backend (`/backend`):** Java, Spring Boot (Spring Web, Spring Data JPA), arquitectura en capas (`Model`, `Repository`, `Controller`, `Config`).
+* **Base de Datos:** MySQL (`atlas_arte`), con carga inicial automatizada (`DataLoader`) y volcado SQL de respaldo (`/database/atlas_arte.sql`).
 
-* **React** (Hooks: `useState` para gestión de filtros y estados de despliegue independientes).
-* **TypeScript** (Tipado estricto mediante interfaces y union types para el modelo de datos).
-* **Vite** (Entorno de desarrollo y empaquetado rápido).
-* **CSS3** (Estilos personalizados con CSS Grid y Flexbox).
+---
 
-## 📂 Estructura del proyecto
+## Requisitos Previos
 
-```text
-src/
-├── components/
-│   └── EstiloCard.tsx     # Componente reutilizable de tarjeta con desplegable
-├── data/
-│   └── arquitectura.ts    # Modelo de datos (interfaces) y listado de estilos
-├── App.tsx                # Componente principal con lógica de filtrado por época
-├── App.css                # Estilos generales y de tarjetas
-└── main.tsx               # Punto de entrada de la aplicación
+* **Node.js** (v18 o superior)
+* **Java JDK** (v17 o superior) y **Maven**
+* **MySQL** (v8.0 o XAMPP)
+
+---
+
+## Instalación y Puesta en Marcha en Local
+
+### 1. Base de Datos (MySQL)
+1. Arranca el servicio **MySQL** (por ejemplo, desde el panel de XAMPP).
+2. Crea una base de datos vacía llamada `atlas_arte` con cotejamiento `utf8mb4_general_ci` (o importa el archivo `/database/atlas_arte.sql` desde phpMyAdmin).
+
+### 2. Servidor Backend (Spring Boot)
+Abre una terminal en la carpeta `/backend` y ejecuta:
+```bash
+./mvnw spring-boot:run

@@ -2,6 +2,7 @@ import { useState, useEffect, type SubmitEvent } from 'react';
 import {
   obtenerObrasAPI,
   crearObraAPI,
+  actualizarObraAPI,
   eliminarObraAPI,
   type ObraBackend,
 } from '../services/obrasApi';
@@ -10,6 +11,7 @@ export function AdminPage() {
   const [obras, setObras] = useState<ObraBackend[]>([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [editandoId, setEditandoId] = useState<number | null>(null);
 
   const [disciplina, setDisciplina] = useState<'Arquitectura' | 'Pintura' | 'Escultura'>('Pintura');
   const [estilo, setEstilo] = useState('');
@@ -39,6 +41,35 @@ export function AdminPage() {
     cargarDatos();
   }, []);
 
+  const limpiarFormulario = () => {
+    setEditandoId(null);
+    setDisciplina('Pintura');
+    setEstilo('');
+    setEpoca('Edad Moderna');
+    setSiglos('');
+    setObraDestacada('');
+    setAutor('');
+    setUbicacion('');
+    setImagen('/mona-lisa.jpg');
+    setResumen('');
+    setCaracteristicasTexto('');
+  };
+
+  const iniciarEdicion = (obra: ObraBackend) => {
+    setEditandoId(obra.id);
+    setDisciplina(obra.disciplina);
+    setEstilo(obra.estilo);
+    setEpoca(obra.epoca);
+    setSiglos(obra.siglos);
+    setObraDestacada(obra.obraDestacada);
+    setAutor(obra.autor || '');
+    setUbicacion(obra.ubicacion);
+    setImagen(obra.imagen);
+    setResumen(obra.resumen);
+    setCaracteristicasTexto(obra.caracteristicas ? obra.caracteristicas.join(', ') : '');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const caracteristicas = caracteristicasTexto
@@ -46,36 +77,36 @@ export function AdminPage() {
       .map((c) => c.trim())
       .filter(Boolean);
 
-    try {
-      await crearObraAPI({
-        disciplina,
-        estilo,
-        epoca,
-        siglos,
-        obraDestacada,
-        autor,
-        ubicacion,
-        imagen,
-        resumen,
-        caracteristicas,
-      });
+    const payload = {
+      disciplina,
+      estilo,
+      epoca,
+      siglos,
+      obraDestacada,
+      autor,
+      ubicacion,
+      imagen,
+      resumen,
+      caracteristicas,
+    };
 
-      setEstilo('');
-      setSiglos('');
-      setObraDestacada('');
-      setAutor('');
-      setUbicacion('');
-      setResumen('');
-      setCaracteristicasTexto('');
+    try {
+      if (editandoId !== null) {
+        await actualizarObraAPI(editandoId, payload);
+      } else {
+        await crearObraAPI(payload);
+      }
+      limpiarFormulario();
       await cargarDatos();
     } catch {
-      alert('Error al guardar la obra en la base de datos.');
+      alert('Error al guardar los cambios en la base de datos.');
     }
   };
 
   const handleEliminar = async (id: number) => {
     if (!confirm('¿Seguro que quieres eliminar esta obra de MySQL?')) return;
     await eliminarObraAPI(id);
+    if (editandoId === id) limpiarFormulario();
     await cargarDatos();
   };
 
@@ -83,12 +114,14 @@ export function AdminPage() {
     <div className="contenedor">
       <header className="header">
         <h1>Panel de Administración (Base de Datos MySQL)</h1>
-        <p>Alta, consulta y borrado de obras conectadas con Spring Boot</p>
+        <p>Gestión completa (CRUD) conectada con Spring Boot</p>
       </header>
 
       <div className="comparador-grid">
         <form className="comparador-columna" onSubmit={handleSubmit}>
-          <h2 className="subtitulo-seccion">Añadir nueva obra</h2>
+          <h2 className="subtitulo-seccion">
+            {editandoId !== null ? `Editando obra #${editandoId}` : 'Añadir nueva obra'}
+          </h2>
 
           <label>Disciplina</label>
           <select
@@ -180,9 +213,16 @@ export function AdminPage() {
             onChange={(e) => setCaracteristicasTexto(e.target.value)}
           />
 
-          <button type="submit" className="btn-desplegable">
-            Guardar en MySQL
-          </button>
+          <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <button type="submit" className="btn-desplegable">
+              {editandoId !== null ? 'Actualizar en MySQL' : 'Guardar en MySQL'}
+            </button>
+            {editandoId !== null && (
+              <button type="button" className="btn-filtro" onClick={limpiarFormulario}>
+                Cancelar
+              </button>
+            )}
+          </div>
         </form>
 
         <div className="comparador-columna">
@@ -192,8 +232,8 @@ export function AdminPage() {
           {error && <p style={{ color: '#962b2b', fontWeight: 600 }}>{error}</p>}
 
           {obras.map((obra) => (
-            <div key={obra.id} className="fila-comparativa" style={{ alignItems: 'center' }}>
-              <div>
+            <div key={obra.id} className="fila-comparativa" style={{ alignItems: 'center', gap: '0.5rem' }}>
+              <div style={{ flex: 1 }}>
                 <span className="epoca-tag" style={{ marginRight: '0.5rem' }}>
                   {obra.disciplina}
                 </span>
@@ -202,13 +242,23 @@ export function AdminPage() {
                   {obra.estilo} · {obra.ubicacion}
                 </div>
               </div>
-              <button
-                className="btn-filtro"
-                style={{ color: '#962b2b', borderColor: '#962b2b' }}
-                onClick={() => handleEliminar(obra.id)}
-              >
-                Borrar
-              </button>
+              <div style={{ display: 'flex', gap: '0.4rem' }}>
+                <button
+                  type="button"
+                  className="btn-filtro"
+                  onClick={() => iniciarEdicion(obra)}
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  className="btn-filtro"
+                  style={{ color: '#962b2b', borderColor: '#962b2b' }}
+                  onClick={() => handleEliminar(obra.id)}
+                >
+                  Borrar
+                </button>
+              </div>
             </div>
           ))}
         </div>
