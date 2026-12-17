@@ -39,3 +39,32 @@ export async function eliminarObraAPI(id: number): Promise<void> {
   const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
   if (!res.ok) throw new Error('No se pudo eliminar la obra');
 }
+
+export async function subirImagenAPI(archivo: File): Promise<string> {
+  const formData = new FormData();
+  formData.append('file', archivo);
+
+  const res = await fetch('http://localhost:8080/api/upload', {
+    method: 'POST',
+    body: formData,
+  });
+
+  if (!res.ok) throw new Error('Error al subir la imagen al servidor');
+  const data = await res.json();
+  return data.url;
+}
+
+export async function loginAdminAPI(usuario: string, password: string): Promise<string> {
+  const res = await fetch('http://localhost:8080/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ usuario, password }),
+  });
+
+  if (!res.ok) {
+    throw new Error('Credenciales incorrectas');
+  }
+
+  const data = await res.json();
+  return data.token;
+}

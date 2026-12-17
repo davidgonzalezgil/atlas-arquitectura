@@ -1,17 +1,28 @@
-import { useState, useEffect, type SubmitEvent } from 'react';
+import { useState, useEffect, type SubmitEvent, type ChangeEvent } from 'react';
 import {
   obtenerObrasAPI,
   crearObraAPI,
   actualizarObraAPI,
   eliminarObraAPI,
+  subirImagenAPI,
+  loginAdminAPI,
   type ObraBackend,
 } from '../services/obrasApi';
 
 export function AdminPage() {
+  // Estado de autenticación
+  const [token, setToken] = useState<string | null>(() => sessionStorage.getItem('atlas_admin_token'));
+  const [usuarioLogin, setUsuarioLogin] = useState('');
+  const [passwordLogin, setPasswordLogin] = useState('');
+  const [errorLogin, setErrorLogin] = useState<string | null>(null);
+  const [validandoLogin, setValidandoLogin] = useState(false);
+
+  // Estados del CRUD
   const [obras, setObras] = useState<ObraBackend[]>([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [editandoId, setEditandoId] = useState<number | null>(null);
+  const [subiendoImagen, setSubiendoImagen] = useState(false);
 
   const [disciplina, setDisciplina] = useState<'Arquitectura' | 'Pintura' | 'Escultura'>('Pintura');
   const [estilo, setEstilo] = useState('');
@@ -38,8 +49,89 @@ export function AdminPage() {
   };
 
   useEffect(() => {
-    cargarDatos();
-  }, []);
+    if (token) {
+      cargarDatos();
+    }
+  }, [token]);
+
+  const handleLogin = async (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    try {
+      setValidandoLogin(true);
+      setErrorLogin(null);
+      const nuevoToken = await loginAdminAPI(usuarioLogin, passwordLogin);
+      sessionStorage.setItem('atlas_admin_token', nuevoToken);
+      setToken(nuevoToken);
+      setUsuarioLogin('');
+      setPasswordLogin('');
+    } catch {
+      setErrorLogin('Usuario o contraseña incorrectos (o servidor Spring Boot apagado).');
+    } finally {
+      setValidandoLogin(false);
+    }
+  };
+
+  const handleLogout = () => {
+    sessionStorage.removeItem('atlas_admin_token');
+    setToken(null);
+  };
+
+  // Pantalla de bloqueo si no está autenticado
+  if (!token) {
+    return (
+      <div className="contenedor">
+        <header className="header">
+          <h1>Acceso de Conservador / Administrador</h1>
+          <p>Introduce tus credenciales para gestionar la base de datos del museo</p>
+        </header>
+
+        <form className="quiz-card" style={{ maxWidth: '420px' }} onSubmit={handleLogin}>
+          <h2 className="subtitulo-seccion" style={{ textAlign: 'center' }}>
+            Iniciar Sesión
+          </h2>
+
+          {errorLogin && (
+            <p style={{ color: '#962b2b', fontSize: '0.88rem', fontWeight: 600, textAlign: 'center' }}>
+              {errorLogin}
+            </p>
+          )}
+
+          <div style={{ marginBottom: '0.9rem' }}>
+            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.3rem' }}>
+              Usuario
+            </label>
+            <input
+              className="input-buscador"
+              style={{ width: '100%', boxSizing: 'border-box' }}
+              placeholder="admin"
+              value={usuarioLogin}
+              onChange={(e) => setUsuarioLogin(e.target.value)}
+              required
+            />
+          </div>
+
+          <div style={{ marginBottom: '1.2rem' }}>
+            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.3rem' }}>
+              Contraseña
+            </label>
+            <input
+              type="password"
+              className="input-buscador"
+              style={{ width: '100%', boxSizing: 'border-box' }}
+              placeholder="••••••••"
+              value={passwordLogin}
+              onChange={(e) => setPasswordLogin(e.target.value)}
+              required
+            />
+          </div>
+
+          <button type="submit" className="btn-desplegable" disabled={validandoLogin}>
+            {validandoLogin ? 'Verificando...' : 'Entrar al Panel'}
+          </button>
+        </form>
+      </div>
+    );
+  }
 
   const limpiarFormulario = () => {
     setEditandoId(null);
@@ -68,6 +160,21 @@ export function AdminPage() {
     setResumen(obra.resumen);
     setCaracteristicasTexto(obra.caracteristicas ? obra.caracteristicas.join(', ') : '');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSeleccionarArchivo = async (e: ChangeEvent<HTMLInputElement>) => {
+    const archivo = e.target.files?.[0];
+    if (!archivo) return;
+
+    try {
+      setSubiendoImagen(true);
+      const urlSubida = await subirImagenAPI(archivo);
+      setImagen(urlSubida);
+    } catch {
+      alert('No se pudo subir la imagen. Comprueba que Spring Boot está encendido.');
+    } finally {
+      setSubiendoImagen(false);
+    }
   };
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
@@ -112,9 +219,17 @@ export function AdminPage() {
 
   return (
     <div className="contenedor">
-      <header className="header">
+      <header className="header" style={{ position: 'relative' }}>
         <h1>Panel de Administración (Base de Datos MySQL)</h1>
         <p>Gestión completa (CRUD) conectada con Spring Boot</p>
+        <button
+          type="button"
+          className="btn-filtro"
+          onClick={handleLogout}
+          style={{ marginTop: '0.75rem', borderColor: '#7c2d36', color: '#7c2d36' }}
+        >
+          Cerrar sesión
+        </button>
       </header>
 
       <div className="comparador-grid">
@@ -187,14 +302,43 @@ export function AdminPage() {
             required
           />
 
-          <input
-            className="input-buscador"
-            style={{ width: '100%', marginBottom: '0.75rem', boxSizing: 'border-box' }}
-            placeholder="Ruta imagen en /public (ej. /relojes.jpg)"
-            value={imagen}
-            onChange={(e) => setImagen(e.target.value)}
-            required
-          />
+          <div style={{ marginBottom: '0.75rem' }}>
+            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.35rem' }}>
+              Imagen de la obra (subir desde PC o pegar URL)
+            </label>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleSeleccionarArchivo}
+              disabled={subiendoImagen}
+              style={{ marginBottom: '0.5rem', fontSize: '0.85rem' }}
+            />
+            {subiendoImagen && <span style={{ fontSize: '0.82rem', color: '#7c2d36' }}> Subiendo imagen...</span>}
+
+            <input
+              className="input-buscador"
+              style={{ width: '100%', boxSizing: 'border-box' }}
+              placeholder="URL de la imagen"
+              value={imagen}
+              onChange={(e) => setImagen(e.target.value)}
+              required
+            />
+
+            {imagen && (
+              <img
+                src={imagen}
+                alt="Vista previa"
+                style={{
+                  width: '100%',
+                  height: '130px',
+                  objectFit: 'cover',
+                  borderRadius: '6px',
+                  marginTop: '0.5rem',
+                  border: '1px solid #d4d0c5',
+                }}
+              />
+            )}
+          </div>
 
           <textarea
             className="input-buscador"
@@ -214,7 +358,7 @@ export function AdminPage() {
           />
 
           <div style={{ display: 'flex', gap: '0.5rem' }}>
-            <button type="submit" className="btn-desplegable">
+            <button type="submit" className="btn-desplegable" disabled={subiendoImagen}>
               {editandoId !== null ? 'Actualizar en MySQL' : 'Guardar en MySQL'}
             </button>
             {editandoId !== null && (

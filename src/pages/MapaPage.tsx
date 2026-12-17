@@ -2,66 +2,57 @@ import { useState, useMemo } from 'react';
 import { listaEstilos, type ObraArte } from '../data/arquitectura';
 import { listaPintura } from '../data/pintura';
 import { listaEscultura } from '../data/escultura';
-import { COORDENADAS_OBRAS } from '../data/coordenadas';
+import { useObrasDisciplina } from '../hooks/useObrasDisciplina';
 
-interface ObraGeolocalizada extends ObraArte {
-  clave: string;
+type DisciplinaFiltro = 'Todas' | 'Arquitectura' | 'Pintura' | 'Escultura';
+
+interface ObraConDisciplina extends ObraArte {
   disciplina: 'Arquitectura' | 'Pintura' | 'Escultura';
-  lat: number;
-  lng: number;
-  ciudad: string;
 }
 
 export function MapaPage() {
-  const obrasMapa = useMemo<ObraGeolocalizada[]>(() => {
-    const todas = [
-      ...listaEstilos.map((o) => ({ ...o, clave: `Arquitectura-${o.id}`, disciplina: 'Arquitectura' as const })),
-      ...listaPintura.map((o) => ({ ...o, clave: `Pintura-${o.id}`, disciplina: 'Pintura' as const })),
-      ...listaEscultura.map((o) => ({ ...o, clave: `Escultura-${o.id}`, disciplina: 'Escultura' as const })),
+  const arq = useObrasDisciplina('Arquitectura', listaEstilos);
+  const pint = useObrasDisciplina('Pintura', listaPintura);
+  const esc = useObrasDisciplina('Escultura', listaEscultura);
+
+  const todasLasObras: ObraConDisciplina[] = useMemo(() => {
+    return [
+      ...arq.map((o) => ({ ...o, disciplina: 'Arquitectura' as const })),
+      ...pint.map((o) => ({ ...o, disciplina: 'Pintura' as const })),
+      ...esc.map((o) => ({ ...o, disciplina: 'Escultura' as const })),
     ];
+  }, [arq, pint, esc]);
 
-    return todas
-      .map((obra) => {
-        const coord = COORDENADAS_OBRAS.find((c) => c.clave === obra.clave);
-        return coord ? { ...obra, ...coord } : null;
-      })
-      .filter((item): item is ObraGeolocalizada => item !== null);
-  }, []);
-
-  const [filtroDisciplina, setFiltroDisciplina] = useState<string>('Todas');
-  const [seleccionada, setSeleccionada] = useState<ObraGeolocalizada>(obrasMapa[0]);
-
-  const visibles = obrasMapa.filter(
-    (o) => filtroDisciplina === 'Todas' || o.disciplina === filtroDisciplina
+  const [disciplinaActiva, setDisciplinaActiva] = useState<DisciplinaFiltro>('Todas');
+  const [obraSeleccionada, setObraSeleccionada] = useState<ObraConDisciplina | null>(
+    () => (todasLasObras.length > 0 ? todasLasObras[0] : null)
   );
 
-  // Proyección sobre ventana geográfica Europa + Egipto (Lat: 26 a 56, Lng: -12 a 36)
-  const calcularPosicion = (lat: number, lng: number) => {
-    const minLng = -12;
-    const maxLng = 36;
-    const minLat = 26;
-    const maxLat = 56;
+  const obrasFiltradas = todasLasObras.filter(
+    (obra) => disciplinaActiva === 'Todas' || obra.disciplina === disciplinaActiva
+  );
 
-    const x = ((lng - minLng) / (maxLng - minLng)) * 100;
-    const y = ((maxLat - lat) / (maxLat - minLat)) * 100;
-    return {
-      left: `${Math.min(95, Math.max(5, x))}%`,
-      top: `${Math.min(92, Math.max(8, y))}%`,
-    };
+  const obraActual = obraSeleccionada || obrasFiltradas[0] || null;
+
+  // Genera la URL directa a Google Maps con el nombre de la obra y su ubicación
+  const generarUrlGoogleMaps = (obra: ObraConDisciplina) => {
+    const query = `${obra.obraDestacada}, ${obra.ubicacion}`;
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
   };
 
   return (
     <div className="contenedor">
       <header className="header">
-        <h1>Mapa del Patrimonio Artístico</h1>
-        <p>Explora la ubicación geográfica de cada obra y museo en Europa y el Mediterráneo</p>
+        <h1>Ubicación de las Obras</h1>
+        <p>Selecciona una obra para ver su ficha y abrir su ubicación exacta en Google Maps</p>
 
         <div className="filtros">
-          {['Todas', 'Arquitectura', 'Pintura', 'Escultura'].map((disc) => (
+          {(['Todas', 'Arquitectura', 'Pintura', 'Escultura'] as DisciplinaFiltro[]).map((disc) => (
             <button
               key={disc}
-              className={`btn-filtro ${filtroDisciplina === disc ? 'activo' : ''}`}
-              onClick={() => setFiltroDisciplina(disc)}
+              type="button"
+              className={`btn-filtro ${disciplinaActiva === disc ? 'activo' : ''}`}
+              onClick={() => setDisciplinaActiva(disc)}
             >
               {disc}
             </button>
@@ -70,63 +61,77 @@ export function MapaPage() {
       </header>
 
       <div className="mapa-layout">
-        <div className="mapa-canvas">
-          <div className="mapa-cuadricula" />
-          <span className="mapa-etiqueta-zona" style={{ top: '22%', left: '24%' }}>REINO UNIDO</span>
-          <span className="mapa-etiqueta-zona" style={{ top: '38%', left: '30%' }}>FRANCIA</span>
-          <span className="mapa-etiqueta-zona" style={{ top: '52%', left: '15%' }}>ESPAÑA</span>
-          <span className="mapa-etiqueta-zona" style={{ top: '48%', left: '50%' }}>ITALIA</span>
-          <span className="mapa-etiqueta-zona" style={{ top: '30%', left: '52%' }}>ALEMANIA</span>
-          <span className="mapa-etiqueta-zona" style={{ top: '60%', left: '72%' }}>GRECIA / TURQUÍA</span>
-          <span className="mapa-etiqueta-zona" style={{ top: '84%', left: '84%' }}>EGIPTO</span>
+        {/* Columna izquierda: Lista limpia de obras */}
+        <div
+          className="comparador-columna"
+          style={{ maxHeight: '600px', overflowY: 'auto', padding: '0.75rem' }}
+        >
+          {obrasFiltradas.map((obra) => {
+            const estaActiva =
+              obraActual?.obraDestacada === obra.obraDestacada &&
+              obraActual?.disciplina === obra.disciplina;
 
-          {visibles.map((obra) => {
-            const pos = calcularPosicion(obra.lat, obra.lng);
-            const esActiva = seleccionada.clave === obra.clave;
             return (
               <button
-                key={obra.clave}
-                className={`chincheta ${esActiva ? 'activa' : ''}`}
-                style={pos}
-                onClick={() => setSeleccionada(obra)}
-                title={`${obra.obraDestacada} (${obra.ciudad})`}
+                key={`${obra.disciplina}-${obra.id}-${obra.obraDestacada}`}
+                type="button"
+                onClick={() => setObraSeleccionada(obra)}
+                className="fila-comparativa"
+                style={{
+                  width: '100%',
+                  textAlign: 'left',
+                  background: estaActiva ? 'rgba(124, 45, 54, 0.12)' : 'transparent',
+                  border: estaActiva ? '1px solid #7c2d36' : '1px solid transparent',
+                  borderBottom: '1px solid #e6e2d8',
+                  borderRadius: '6px',
+                  padding: '0.85rem 0.75rem',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '0.75rem',
+                  color: 'inherit',
+                  transition: 'all 0.15s ease',
+                }}
               >
-                <span className="chincheta-punto" />
-                <span className="chincheta-label">{obra.obraDestacada}</span>
+                <span style={{ fontWeight: estaActiva ? 700 : 600, fontSize: '0.95rem' }}>
+                  {obra.obraDestacada}
+                </span>
+                <span className="epoca-tag" style={{ flexShrink: 0 }}>
+                  {obra.disciplina}
+                </span>
               </button>
             );
           })}
         </div>
 
-        <aside className="mapa-detalle">
-          <img
-            src={seleccionada.imagen}
-            alt={seleccionada.obraDestacada}
-            className="mapa-detalle-img"
-          />
-          <div className="mapa-detalle-body">
-            <span className="epoca-tag">
-              {seleccionada.disciplina} · {seleccionada.epoca}
-            </span>
-            <h2>{seleccionada.obraDestacada}</h2>
-            <p className="obra-titulo">
-              <strong>{seleccionada.estilo}</strong>
-              {seleccionada.autor && ` · ${seleccionada.autor}`}
-            </p>
-            <p className="mapa-coords">
-              📍 {seleccionada.ubicacion} ({seleccionada.lat.toFixed(2)}°, {seleccionada.lng.toFixed(2)}°)
-            </p>
-            <p className="mapa-resumen">{seleccionada.resumen}</p>
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${seleccionada.lat},${seleccionada.lng}`}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-desplegable btn-link-mapa"
-            >
-              Abrir en Google Maps ↗
-            </a>
+        {/* Columna derecha: Imagen y botón a Google Maps */}
+        {obraActual && (
+          <div className="mapa-detalle" style={{ position: 'sticky', top: '1.5rem' }}>
+            <img
+              src={obraActual.imagen}
+              alt={obraActual.obraDestacada}
+              className="mapa-detalle-img"
+              style={{ height: '300px' }}
+            />
+            <div className="mapa-detalle-body">
+              <span className="epoca-tag">{obraActual.disciplina}</span>
+              <h2>{obraActual.obraDestacada}</h2>
+              <p style={{ margin: '0.35rem 0 1.25rem', color: '#5c5850', fontSize: '0.92rem' }}>
+                📍 {obraActual.ubicacion}
+              </p>
+
+              <a
+                href={generarUrlGoogleMaps(obraActual)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-desplegable btn-link-mapa"
+              >
+                Ver en Google Maps ↗
+              </a>
+            </div>
           </div>
-        </aside>
+        )}
       </div>
     </div>
   );
