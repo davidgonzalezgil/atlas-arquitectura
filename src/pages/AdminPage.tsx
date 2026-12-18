@@ -1,4 +1,4 @@
-import { useState, useEffect, type SubmitEvent, type ChangeEvent } from 'react';
+import { useState, useEffect, type FormEvent, type ChangeEvent } from 'react';
 import {
   obtenerObrasAPI,
   crearObraAPI,
@@ -26,7 +26,7 @@ export function AdminPage() {
 
   const [disciplina, setDisciplina] = useState<'Arquitectura' | 'Pintura' | 'Escultura'>('Pintura');
   const [estilo, setEstilo] = useState('');
-  const [epoca, setEpoca] = useState('Edad Moderna');
+  const [epoca, setEpoca] = useState<ObraBackend['epoca']>('Edad Moderna');
   const [siglos, setSiglos] = useState('');
   const [obraDestacada, setObraDestacada] = useState('');
   const [autor, setAutor] = useState('');
@@ -49,18 +49,37 @@ export function AdminPage() {
   };
 
   useEffect(() => {
-    if (token) {
-      cargarDatos();
-    }
+    if (!token) return;
+
+    let cancelada = false;
+    obtenerObrasAPI()
+      .then((data) => {
+        if (cancelada) return;
+        setError(null);
+        setObras(data);
+      })
+      .catch(() => {
+        if (!cancelada) {
+          setError('No se pudo conectar con Spring Boot (asegúrate de tenerlo arrancado en el puerto 8080).');
+        }
+      })
+      .finally(() => {
+        if (!cancelada) setCargando(false);
+      });
+
+    return () => {
+      cancelada = true;
+    };
   }, [token]);
 
-  const handleLogin = async (e: SubmitEvent<HTMLFormElement>) => {
+  const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       setValidandoLogin(true);
       setErrorLogin(null);
       const nuevoToken = await loginAdminAPI(usuarioLogin, passwordLogin);
       sessionStorage.setItem('atlas_admin_token', nuevoToken);
+      setCargando(true);
       setToken(nuevoToken);
       setUsuarioLogin('');
       setPasswordLogin('');
@@ -177,7 +196,7 @@ export function AdminPage() {
     }
   };
 
-  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const caracteristicas = caracteristicasTexto
       .split(',')
@@ -250,7 +269,7 @@ export function AdminPage() {
           </select>
 
           <label>Época</label>
-          <select className="select-obra" value={epoca} onChange={(e) => setEpoca(e.target.value)}>
+          <select className="select-obra" value={epoca} onChange={(e) => setEpoca(e.target.value as ObraBackend['epoca'])}>
             <option value="Antigüedad">Antigüedad</option>
             <option value="Edad Media">Edad Media</option>
             <option value="Edad Moderna">Edad Moderna</option>
