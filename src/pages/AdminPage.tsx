@@ -60,7 +60,7 @@ export function AdminPage() {
       })
       .catch(() => {
         if (!cancelada) {
-          setError('No se pudo conectar con Spring Boot (asegúrate de tenerlo arrancado en el puerto 8080).');
+          setError('No se pudo conectar con Spring Boot, prueba con el puerto 8000');
         }
       })
       .finally(() => {
